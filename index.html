@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valerii · Landing pages & small business websites</title>
+<meta name="description" content="Portfolio of landing pages and small business websites by Valerii.">
+<style>
+:root{color-scheme:dark;--bg:#14161b;--card:#1d2027;--ink:#f3f1ec;--soft:#a9adb8;--accent:#f0b54a;--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1140px;margin:0 auto;padding:0 max(5vw,16px)}
+header{padding:clamp(56px,9vw,110px) 0 clamp(32px,5vw,56px)}
+.kicker{color:var(--accent);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:14px}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.1;margin:.3em 0 .4em;letter-spacing:-.01em}
+header p{color:var(--soft);max-width:38em;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;padding-bottom:80px}
+a.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;color:inherit;text-decoration:none;transition:transform .2s,border-color .2s}
+a.card:hover{transform:translateY(-4px);border-color:var(--accent)}
+a.card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block;border-bottom:1px solid var(--line)}
+.body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:6px;flex:1}
+.body h2{margin:0;font-size:22px}
+.body p{margin:0;color:var(--soft);font-size:15px;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tags span{font-size:13px;padding:3px 10px;border-radius:999px;background:rgba(240,181,74,.12);color:var(--accent)}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--soft);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">Portfolio</div>
+  <h1>Landing pages &amp; small business websites</h1>
+  <p>Fast, responsive one-page sites that load quickly, look good on phones and turn visitors into bookings and sign-ups. Click a project to open the live page.</p>
+</header>
+<main class="grid">
+  <a class="card" href="morning-grain/">
+    <img src="previews/morning-grain.jpg" alt="Morning Grain café website, first screen">
+    <div class="body"><h2>Morning Grain café</h2>
+    <p>Coffee shop and bakery: menu with real food photos, opening hours and a table booking form.</p>
+    <div class="tags"><span>Restaurant</span><span>Menu</span><span>Booking form</span></div></div>
+  </a>
+  <a class="card" href="brightside/">
+    <img src="previews/brightside.jpg" alt="Brightside Dental clinic website, first screen">
+    <div class="body"><h2>Brightside Dental</h2>
+    <p>Family dental clinic: services with clear prices, team, FAQ and an appointment request form.</p>
+    <div class="tags"><span>Healthcare</span><span>Services</span><span>Lead form</span></div></div>
+  </a>
+  <a class="card" href="pocket-lens/">
+    <img src="previews/pocket-lens.jpg" alt="Pocket Lens online photo course landing page, first screen">
+    <div class="body"><h2>Pocket Lens</h2>
+    <p>Phone photography course: week-by-week program, pricing plans, FAQ and sign-up.</p>
+    <div class="tags"><span>Online course</span><span>Pricing</span><span>Sign-up</span></div></div>
+  </a>
+</main>
+</div>
+<footer><div class="wrap">Concept projects made for this portfolio. Businesses, addresses and phone numbers are fictional.</div></footer>
+</body>
+</html>

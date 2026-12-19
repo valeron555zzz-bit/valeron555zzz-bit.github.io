@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morning Grain café</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Pinyon+Script&family=Jost:wght@300;400;500&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#2a170e;--bg2:#3a2014;--ink:#fff3e2;--soft:#e2c9ad;--gold:#f0b54a;--gold2:#f6c766;--hot:#ff6b3d;--plate:#fbf3e6;--line:rgba(240,181,74,.3);--cream:#fbefdc;--berry:#8c1f45}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.65 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,"Trajan Pro",Georgia,serif;font-weight:600;line-height:1.12;margin:0 0 .4em;letter-spacing:.06em;color:var(--gold2)}
+h1{font-size:clamp(34px,5vw,58px)}
+h2{font-size:clamp(32px,4.2vw,52px)}
+h3{font-size:clamp(22px,2.4vw,28px)}
+.script{font-family:"Pinyon Script",cursive;color:var(--gold);font-weight:400;font-size:clamp(30px,3.6vw,44px);line-height:1;display:block;margin-bottom:.1em}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(48px,7vw,110px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+header{position:sticky;top:0;z-index:10;background:rgba(30,19,13,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:26px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{font:400 32px "Pinyon Script",cursive;color:var(--gold);text-decoration:none;margin-right:auto;line-height:1}
+nav a:not(.logo):not(.btn){text-decoration:none;font-size:15px;letter-spacing:.02em;color:var(--soft)}
+nav a:not(.logo):not(.btn):hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--gold);color:#1e130d;border:0;border-radius:999px;padding:12px 26px;font:500 16px Jost,sans-serif;text-decoration:none;cursor:pointer;min-height:44px}
+.btn:hover{background:#ffc65e}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,5vw,72px);align-items:center;max-width:1280px;margin:0 auto}
+.hero p{font-size:19px;color:var(--soft);max-width:30em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 34px}
+.facts{display:flex;gap:clamp(20px,4vw,44px);flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px;color:var(--soft);font-size:15px}
+.facts b{display:block;font:600 30px Cinzel,serif;color:var(--ink);line-height:1.1}
+.arch{border-radius:999px 999px 28px 28px;overflow:hidden;aspect-ratio:11/14;box-shadow:0 40px 80px rgba(0,0,0,.5);border:1px solid var(--line)}
+.arch img{width:100%;height:100%;object-fit:cover}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.arch{max-width:420px;margin:0 auto;width:100%}}
+
+#menu{position:relative;background:radial-gradient(ellipse at 50% 0%,#5a2c14 0%,var(--bg) 55%)}
+#top{background:radial-gradient(ellipse at 85% 40%,rgba(255,107,61,.32),transparent 55%),radial-gradient(ellipse at 10% 90%,rgba(240,181,74,.18),transparent 50%)}
+#menu .head{text-align:center;margin-bottom:clamp(20px,4vw,56px)}
+#menu .head p{color:var(--soft);max-width:36em;margin:0 auto}
+.dishes{position:relative;z-index:1;display:grid;gap:clamp(56px,8vw,100px)}
+.dish{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(28px,7vw,120px)}
+.dish:nth-child(even) .plate{order:2}
+.dish:nth-child(even) .txt{text-align:right;justify-self:end}
+.plate{justify-self:center;width:clamp(170px,24vw,270px);aspect-ratio:1;border-radius:50%;padding:clamp(8px,1.2vw,14px);background:radial-gradient(circle at 35% 30%,#fffaf2,var(--plate) 60%,#d8c8b0);box-shadow:18px 26px 40px rgba(0,0,0,.55),inset 0 0 0 1px rgba(0,0,0,.06)}
+.plate img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.dish:nth-child(odd) .plate{justify-self:end;transform:translateX(-8%)}
+.dish:nth-child(even) .plate{justify-self:start;transform:translateX(8%)}
+.txt{max-width:430px}
+.txt p{color:var(--soft);margin:.2em 0 .8em}
+.opts{list-style:none;padding:0;margin:0;font-size:15px}
+.opts li{display:flex;gap:10px;align-items:baseline;padding:4px 0}
+.opts li::after{content:"";order:1;flex:1;border-bottom:1px dotted var(--line)}
+.opts li span{order:0}.opts li b{order:2;font-weight:500;color:var(--gold)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:clamp(18px,3vw,34px);margin-top:clamp(24px,4vw,44px)}
+.card{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.card .plate{width:min(190px,100%);margin-bottom:10px;transform:none!important;justify-self:center}
+.card h3{font-size:19px;margin:0;color:inherit}
+.card p{margin:0;font-size:15px;opacity:.85;flex:1}
+.tag{display:inline-block;margin-top:8px;padding:5px 14px;border-radius:999px;font-weight:500;font-size:15px}
+.sec-head{text-align:center;max-width:640px;margin:0 auto}
+.sec-head p{opacity:.85}
+#croissants{background:var(--cream);color:#3a1d0e}
+#croissants h2{color:#7a3a12}#croissants .script{color:#d2552a}
+#croissants .tag{background:#d2552a;color:#fff}
+#croissants .plate{box-shadow:10px 16px 28px rgba(90,40,10,.28)}
+#cupcakes{background:radial-gradient(ellipse at 20% 0%,#b52f5c,var(--berry) 60%);color:#ffeef2}
+#cupcakes h2{color:#ffd9e3}#cupcakes .script{color:#ffc65e}
+#cupcakes .tag{background:#ffc65e;color:#5a0f28}
+.extra{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 48px;margin-top:40px;border-top:1px solid currentColor;border-color:rgba(255,255,255,.25);padding-top:26px;text-align:left}
+#croissants .extra{border-color:rgba(122,58,18,.25)}
+.extra h3{font-size:18px;color:inherit}
+.extra .opts li b{color:inherit;font-weight:600}
+.extra .opts li::after{border-color:currentColor;opacity:.35}
+.dish:nth-child(even) .opts li{flex-direction:row}
+@media(max-width:680px){
+  .dish{grid-template-columns:1fr;gap:22px;text-align:center}
+  .dish .plate,.dish:nth-child(even) .plate{order:0;justify-self:center;transform:none}
+  .dish:nth-child(odd) .plate{transform:none;justify-self:center}
+  .dish:nth-child(even) .txt,.txt{text-align:center;justify-self:center}
+}
+.more{position:relative;z-index:1;margin-top:clamp(60px,8vw,110px);display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px 48px;border-top:1px solid var(--line);padding-top:36px}
+.more h3{font-size:20px}
+
+.beans{position:relative;background:#120b07 url(img/beans.jpg) center/cover;text-align:center}
+.beans::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(18,11,7,.78),rgba(18,11,7,.86))}
+.beans .wrap{position:relative}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px;margin-top:32px}
+.stats b{display:block;font:700 clamp(44px,5.5vw,66px) Cinzel,serif;color:var(--gold);line-height:1}
+.stats span{color:var(--soft)}
+
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:center;background:var(--bg2)}
+.about img{border-radius:24px;box-shadow:0 30px 60px rgba(0,0,0,.45);aspect-ratio:4/3;object-fit:cover;width:100%}
+.about p{color:var(--soft)}
+@media(max-width:780px){.about{grid-template-columns:1fr}}
+
+.visit{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:clamp(28px,5vw,64px)}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+td{padding:10px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;color:var(--gold)}
+form{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,32px);display:grid;gap:14px}
+label{font-size:15px;display:grid;gap:6px;color:var(--soft)}
+input,select{font:400 16px Jost,sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:46px;width:100%}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.msg{border-radius:10px;padding:12px;display:none;font-size:15px}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+.note{font-size:13px;opacity:.8}
+</style>
+</head>
+<body>
+<header><nav>
+  <a class="logo" href="#top">Morning Grain</a>
+  <a href="#menu">Menu</a><a href="#croissants">Croissants</a><a href="#cupcakes">Cupcakes</a><a href="#about">About</a><a href="#visit">Visit</a>
+  <a class="btn" href="#book">Book a table</a>
+</nav></header>
+
+<section class="band" id="top"><div class="hero">
+  <div>
+    <span class="script">Coffee &amp; bakery</span>
+    <h1>Fresh coffee and warm croissants, from 7 every morning</h1>
+    <p>A small neighbourhood café with beans roasted in the city, pastries baked on site each dawn and a quiet corner for your laptop.</p>
+    <div class="cta"><a class="btn" href="#book">Book a table</a><a class="btn ghost" href="#menu">See the menu</a></div>
+    <div class="facts"><span><b>7 AM</b>opens daily</span><span><b>12</b>pastries baked fresh</span><span><b>Free</b>Wi-Fi and sockets</span></div>
+  </div>
+  <div class="arch"><img src="img/hero.jpg" alt="Latte with heart latte art in a white cup on a bed of roasted coffee beans, seen from above"></div>
+</div></section>
+
+<section class="band" id="menu">
+  <div class="wrap">
+    <div class="head">
+      <span class="script">Our</span>
+      <h2>Menu</h2>
+      <p>Short and seasonal. Oat, almond and lactose-free milk at no extra cost.</p>
+    </div>
+    <div class="dishes" id="dishes"></div>
+    <div class="more" id="more"></div>
+  </div>
+</section>
+
+
+<section class="band" id="croissants"><div class="wrap">
+  <div class="sec-head">
+    <span class="script">Savoury &amp; sweet</span>
+    <h2>Filled croissants</h2>
+    <p>Our butter croissant, sliced warm and filled to order. Ask for gluten-free bread at no extra cost.</p>
+  </div>
+  <div class="cards" id="crCards"></div>
+  <div class="extra" id="crMore"></div>
+</div></section>
+
+<section class="band" id="cupcakes"><div class="wrap">
+  <div class="sec-head">
+    <span class="script">Little treats</span>
+    <h2>Cupcakes &amp; muffins</h2>
+    <p>Baked every afternoon in small batches. Order a box of six for birthdays and office mornings.</p>
+  </div>
+  <div class="cards" id="ccCards"></div>
+  <div class="extra" id="ccMore"></div>
+</div></section>
+
+<section class="band beans" id="beans"><div class="wrap">
+  <span class="script">Small batch, big flavour</span>
+  <h2>Roasted in small batches, baked before sunrise</h2>
+  <div class="stats">
+    <div><b>2×</b><span>roasts every week</span></div>
+    <div><b>3</b><span>partner farms, bought direct</span></div>
+    <div><b>4 a.m.</b><span>bakers start work</span></div>
+  </div>
+</div></section>
+
+<section class="band about" id="about">
+  <img src="img/tray.jpg" alt="Tray of freshly baked golden croissants on baking paper">
+  <div>
+    <span class="script">About us</span>
+    <h2>Every croissant is from this morning</h2>
+    <p>We buy green beans directly from three farms and roast them twice a week. Our bakers start at 4 a.m., laminating butter dough by hand, so nothing on the counter is older than a day.</p>
+    <p>Come for a quick espresso on the way to work, or stay all afternoon with a book and a refill.</p>
+  </div>
+</section>
+
+<section class="band" id="visit"><div class="wrap visit">
+  <div>
+    <span class="script">Visit us</span>
+    <h2>12 Market Street, Old Town</h2>
+    <p style="color:var(--soft)">Phone: (555) 014-2297</p>
+    <table><tbody id="hours"></tbody></table>
+  </div>
+  <form id="book" novalidate>
+    <h3>Book a table</h3>
+    <label>Your name<input id="nm" autocomplete="name"></label>
+    <div class="row">
+      <label>Date<select id="dt"></select></label>
+      <label>Time<select id="tm"></select></label>
+    </div>
+    <label>Guests<select id="gs"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+    <button class="btn" type="submit">Request booking</button>
+    <div class="msg" id="ok" role="status"></div>
+  </form>
+</div></section>
+
+<footer class="band" style="padding-block:28px"><div class="wrap">
+  <span class="logo" style="font-size:28px">Morning Grain</span>
+  <span>12 Market Street · Open daily · Instagram · Facebook</span>
+  <span class="note">Concept website made for a portfolio. The café, address and phone are fictional. Photos: Unsplash.</span>
+</div></footer>
+
+<script>
+{
+const dishes=[
+  {n:"Flat white",img:"flatwhite",alt:"Flat white with latte art in a glass cup, top view",d:"Double ristretto with velvety steamed milk. Our most ordered coffee.",o:[["Regular",3.8],["Large",4.4]]},
+  {n:"Butter croissant",img:"croissant",alt:"Golden butter croissant on a cream ceramic plate, top view",d:"French butter, three days of resting dough, baked every morning at dawn.",o:[["Plain",2.4],["With jam and butter",3.2]]},
+  {n:"Cappuccino",img:"cappuccino",alt:"Cappuccino with thick foam in a white cup, top view",d:"Classic Italian ratio: one third espresso, one third milk, one third foam.",o:[["Regular",3.6],["With oat milk",3.6]]},
+  {n:"Cinnamon roll",img:"cinnamon",alt:"Cinnamon roll with icing on a wooden board",d:"Soft brioche swirl with cardamom and cinnamon, finished with vanilla glaze.",o:[["Single",3.0],["Box of four",11.0]]},
+  {n:"Mocha",img:"mocha",alt:"Mocha in a white cup with a chocolate swirl, top view",d:"Espresso with dark Belgian chocolate and steamed milk.",o:[["Regular",4.2],["Iced",4.5]]},
+  {n:"Garden toast",img:"bowl",alt:"Sourdough toast with avocado, beet hummus and greens on a wooden plate",d:"Sourdough, beet hummus, avocado, radish and fresh greens.",o:[["Toast",7.5],["With poached egg",8.9]]}
+];
+const more=[
+  {t:"Coffee",i:[["Espresso",2.5],["Americano",3.0],["Filter of the day",3.2],["Latte",3.9]]},
+  {t:"Bakery",i:[["Pain au chocolat",2.8],["Almond croissant",3.4],["Sourdough loaf",5.5]]},
+  {t:"Not coffee",i:[["Matcha latte",4.2],["Hot chocolate",3.8],["Fresh orange juice",4.0]]}
+];
+const $=id=>document.getElementById(id),money=p=>'$'+p.toFixed(2);
+const li=o=>o.map(([a,b])=>`<li><span>${a}</span><b>${money(b)}</b></li>`).join('');
+$('dishes').innerHTML=dishes.map(x=>`<article class="dish"><div class="plate"><img src="img/${x.img}.jpg" alt="${x.alt}" loading="lazy"></div><div class="txt"><h3>${x.n}</h3><p>${x.d}</p><ul class="opts">${li(x.o)}</ul></div></article>`).join('');
+$('more').innerHTML=more.map(c=>`<div><h3>${c.t}</h3><ul class="opts">${li(c.i)}</ul></div>`).join('');
+
+const cr=[
+  ["cr-tomato","Caprese","Tomato, mozzarella, fresh lettuce and basil pesto",6.9],
+  ["cr-ham","Ham &amp; lettuce","Smoked ham, Swiss cheese, crisp lettuce, Dijon butter",6.5],
+  ["cr-grill","Croque croissant","Grilled ham and melted gruyère, toasted until golden",6.8],
+  ["cr-berry","Strawberries &amp; cream","Fresh strawberries and vanilla mascarpone",5.9]
+];
+const crMore=[{t:"More fillings",i:[["Salami &amp; rocket",6.9],["Turkey &amp; avocado",7.2],["Smoked salmon &amp; cream cheese",8.4]]},{t:"Breakfast",i:[["Egg &amp; bacon",6.9],["Chicken, lettuce &amp; tomato",7.4],["Almond croissant",3.4]]}];
+const cc=[
+  ["cc-redvelvet","Red velvet","Cream cheese frosting and raspberry crumble",3.9],
+  ["cc-hazelnut","Hazelnut praline","Chocolate sponge, hazelnut cream, praline",4.2],
+  ["cc-strawberry","Strawberry","Vanilla sponge, strawberry buttercream",3.8],
+  ["cc-lemon","Lemon meringue","Lemon curd centre and toasted meringue",3.9],
+  ["cc-sprinkles","Birthday","Vanilla with rainbow sprinkles",3.5]
+];
+const ccMore=[{t:"Muffins",i:[["Blueberry",3.2],["Double chocolate",3.4],["Banana &amp; walnut",3.2]]},{t:"Boxes",i:[["Box of 6 cupcakes",21.0],["Box of 12 mini cupcakes",24.0],["Muffin box of 4",11.5]]}];
+const card=([img,n,d,p])=>`<div class="card"><div class="plate"><img src="img/${img}.jpg" alt="${n.replace('&amp;','and')}: ${d}" loading="lazy"></div><h3>${n}</h3><p>${d}</p><span class="tag">${money(p)}</span></div>`;
+$('crCards').innerHTML=cr.map(card).join('');$('ccCards').innerHTML=cc.map(card).join('');
+const ex=a=>a.map(c=>`<div><h3>${c.t}</h3><ul class="opts">${li(c.i)}</ul></div>`).join('');
+$('crMore').innerHTML=ex(crMore);$('ccMore').innerHTML=ex(ccMore);
+$('hours').innerHTML=[["Monday – Friday","7 AM – 7 PM"],["Saturday","8 AM – 8 PM"],["Sunday","8 AM – 4 PM"]].map(([d,h])=>`<tr><td>${d}</td><td>${h}</td></tr>`).join('');
+
+const tm=$('tm');
+for(let h=8;h<=18;h++)for(const m of['00','30']){const o=document.createElement('option');o.textContent=`${h>12?h-12:h}:${m} ${h<12?'AM':'PM'}`;tm.appendChild(o)}
+const dt=$('dt'),now=new Date();
+for(let i=0;i<21;i++){const x=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);const o=document.createElement('option');o.value=x.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});o.textContent=(i==0?'Today, ':i==1?'Tomorrow, ':'')+x.toLocaleDateString('en-US',{weekday:i<2?undefined:'short',month:'long',day:'numeric'});dt.appendChild(o)}
+$('book').addEventListener('submit',e=>{
+  e.preventDefault();
+  const nm=$('nm').value.trim(),ok=$('ok');ok.style.display='block';
+  if(!nm){ok.style.background='#4a1d14';ok.style.color='#ffd9cf';ok.textContent='Please enter your name.';return}
+  ok.style.background='#2f3a22';ok.style.color='#e5f0d0';
+  ok.textContent=`Thank you, ${nm}! This is a demo form: on a real site your request for ${$('gs').value} on ${dt.value} at ${tm.value} would be sent to the café.`;
+});
+}
+</script>
+</body>
+</html>

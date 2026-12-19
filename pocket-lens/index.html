@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pocket Lens photo course</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf5,#12110d);--ink:light-dark(#141310,#f7f3e3);--soft:light-dark(#57533f,#bdb69a);--sun:#ffd23f;--sky:#2f80ed;--night:#141310;--card:light-dark(#ffffff,#1e1c16);--line:light-dark(#ece5c8,#35321f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0 0 .45em;font-weight:900}
+h1{font-size:clamp(36px,6vw,60px)}h2{font-size:clamp(28px,4vw,44px)}h3{font-size:19px;font-weight:800}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+header{position:sticky;top:0;z-index:5;background:var(--sun);color:#141310}
+nav{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:22px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{font-weight:900;font-size:21px;text-decoration:none;color:inherit;margin-right:auto}
+nav a{color:inherit;text-decoration:none;font-weight:600}
+.btn{display:inline-block;background:#141310;color:#fff!important;border:0;border-radius:10px;padding:14px 24px;font:800 16px Archivo,sans-serif;text-decoration:none;cursor:pointer;min-height:44px}
+.btn:hover{background:#2c2a22}
+.btn.blue{background:var(--sky)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.hero{background:var(--sun);color:#141310;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding-top:clamp(16px,3vw,40px)}
+.hero p{font-size:19px;max-width:32em}
+.meta{display:flex;flex-wrap:wrap;gap:24px;margin:22px 0}
+.meta b{display:block;font-size:30px;font-weight:900}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:780px){.hero{grid-template-columns:1fr}.hero svg{max-width:440px;margin:0 auto}}
+.learn{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:28px}
+.learn div{background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:20px;box-shadow:5px 5px 0 var(--sun)}
+.learn p{margin:0;color:var(--soft)}
+.prog{background:var(--night);color:#f7f3e3}
+.weeks{margin-top:28px;display:grid;gap:10px}
+.wk{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:center}
+.wk .bar{background:#2a281f;border-radius:10px;overflow:hidden}
+.wk .fill{background:var(--sun);color:#141310;padding:12px 16px;font-weight:700;border-radius:10px}
+.wk span{color:#bdb69a;font-weight:700}
+@media(max-width:560px){.wk{grid-template-columns:1fr;gap:4px}}
+.toggle{display:inline-flex;background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:4px;margin:8px 0 28px}
+.toggle button{font:700 16px Archivo,sans-serif;border:0;background:transparent;color:var(--ink);padding:10px 18px;border-radius:8px;cursor:pointer;min-height:44px}
+.toggle button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;align-items:stretch}
+.plan{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.plan.top{border-color:var(--sky);box-shadow:0 0 0 3px var(--sky)}
+.plan .tag{align-self:flex-start;background:var(--sky);color:#fff;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700}
+.plan .pr{font-size:44px;font-weight:900;line-height:1}
+.plan .pr small{font-size:16px;font-weight:600;color:var(--soft)}
+.plan ul{margin:0;padding-left:20px;flex:1;color:var(--soft)}
+.plan li{margin:6px 0}
+.faq details{border-bottom:2px solid var(--line);padding:14px 0}
+.faq summary{font-weight:800;cursor:pointer;font-size:17px}
+.faq p{color:var(--soft);margin:.6em 0 0}
+.final{background:var(--sky);color:#fff;text-align:center}
+.final p{max-width:34em;margin:0 auto 22px;font-size:18px}
+footer{background:var(--night);color:#bdb69a;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+.note{font-size:13px;opacity:.8}
+</style>
+</head>
+<body>
+<header><nav>
+  <a class="logo" href="#top">Pocket Lens</a>
+  <a href="#learn">What you learn</a><a href="#programme">Programme</a><a href="#pricing">Pricing</a>
+  <a class="btn" href="#pricing">Join the course</a>
+</nav></header>
+
+<section class="band hero" id="top">
+  <div>
+    <h1>Take photos you are proud of, with the phone you already have</h1>
+    <p>A 6-week online course on light, composition and editing. Short video lessons, weekly assignments and personal feedback on your shots.</p>
+    <div class="meta"><span><b>6 weeks</b>at your own pace</span><span><b>32</b>video lessons</span><span><b>15 min</b>a day is enough</span></div>
+    <a class="btn" href="#pricing">See plans</a>
+  </div>
+  <svg viewBox="0 0 520 460" role="img" aria-label="Illustration of a hand holding a phone that frames a sunset over hills">
+    <defs>
+      <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f80ed"/><stop offset="1" stop-color="#ff9a5a"/></linearGradient>
+      <linearGradient id="sk2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a3"/><stop offset="1" stop-color="#ffc35a"/></linearGradient>
+    </defs>
+    <circle cx="300" cy="200" r="190" fill="#ffe27a"/>
+    <path d="M0 360 Q130 300 260 340 T520 320 V460 H0Z" fill="#f2b92a"/>
+    <path d="M0 400 Q160 350 320 390 T520 380 V460 H0Z" fill="#e0a31c"/>
+    <g transform="rotate(-8 270 230)">
+      <rect x="170" y="40" width="200" height="380" rx="32" fill="#141310"/>
+      <rect x="182" y="70" width="176" height="318" rx="18" fill="url(#sk)"/>
+      <circle cx="270" cy="250" r="40" fill="url(#sk2)"/>
+      <path d="M182 280 Q230 240 280 268 T358 255 V388 H182Z" fill="#3b2a5a" opacity=".85"/>
+      <path d="M182 320 Q250 285 310 312 T358 305 V388 H182Z" fill="#1f1a33"/>
+      <path d="M241 70 V388 M299 70 V388 M182 176 H358 M182 282 H358" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+      <rect x="240" y="52" width="60" height="8" rx="4" fill="#2c2a22"/>
+      <circle cx="270" cy="404" r="9" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3"/>
+    </g>
+    <path d="M120 470 Q110 380 150 330 Q175 300 205 320 L230 350 Q250 330 262 360 Q275 390 250 420 L230 470Z" fill="#c98a5a"/>
+    <path d="M150 330 Q175 300 205 320 L215 334 Q190 322 160 345Z" fill="#e2a878"/>
+    <circle cx="450" cy="80" r="26" fill="#fff" opacity=".9"/>
+    <circle cx="450" cy="80" r="14" fill="none" stroke="#141310" stroke-width="5"/>
+    <rect x="430" y="58" width="12" height="6" rx="2" fill="#141310"/>
+  </svg>
+</section>
+
+<section class="band" id="learn"><div class="wrap">
+  <h2>What you will learn</h2>
+  <div class="learn" id="lr"></div>
+</div></section>
+
+<section class="band prog" id="programme"><div class="wrap">
+  <h2>Week by week</h2>
+  <p style="color:#bdb69a;max-width:40em">Each week ends with one assignment. You upload three photos and get written feedback within 48 hours.</p>
+  <div class="weeks" id="wk"></div>
+</div></section>
+
+<section class="band" id="pricing"><div class="wrap">
+  <h2>Choose your plan</h2>
+  <div class="toggle" role="group" aria-label="Payment type">
+    <button id="once" aria-pressed="true">Pay once</button><button id="monthly" aria-pressed="false">3 monthly payments</button>
+  </div>
+  <div class="plans" id="pl"></div>
+</div></section>
+
+<section class="band faq" style="background:var(--card)"><div class="wrap" style="max-width:820px">
+  <h2>Before you join</h2>
+  <div id="fq"></div>
+</div></section>
+
+<section class="band final">
+  <h2>Your next photo can be your best one</h2>
+  <p>Start today and get lifetime access to every lesson and future updates.</p>
+  <a class="btn" href="#pricing">Join Pocket Lens</a>
+</section>
+
+<footer class="band"><div class="wrap">
+  <span><b>Pocket Lens</b> · Online photography course</span>
+  <span>Terms · Privacy · Contact</span>
+  <span class="note">Concept website made for a portfolio. The course, prices and plans are fictional.</span>
+</div></footer>
+
+<script>
+{
+const learn=[
+  ["Find good light","Use window light, golden hour and shade to make any subject look better."],
+  ["Compose with intent","Rule of thirds, leading lines and simple backgrounds that make shots clean."],
+  ["Shoot people naturally","Relaxed portraits of friends and family, without awkward posing."],
+  ["Edit in 5 minutes","A repeatable editing routine in free apps, from flat to finished."],
+  ["Food and products","Bright, appetising photos for social media or a small online shop."],
+  ["Build a style","Choose a look and keep your feed consistent and recognisable."]
+];
+document.getElementById('lr').innerHTML=learn.map(([t,d])=>`<div><h3>${t}</h3><p>${d}</p></div>`).join('');
+const weeks=[["Week 1","Your phone camera: focus, exposure, gridlines",55],["Week 2","Light: window, golden hour, night",70],["Week 3","Composition and storytelling",80],["Week 4","Portraits and people",65],["Week 5","Food, products and details",60],["Week 6","Editing and building your style",90]];
+document.getElementById('wk').innerHTML=weeks.map(([w,t,p])=>`<div class="wk"><span>${w}</span><div class="bar"><div class="fill" style="width:max(${p}%,260px);max-width:100%">${t}</div></div></div>`).join('');
+const plans=[
+  {n:"Self-paced",p:89,f:["All 32 video lessons","Downloadable cheat sheets","Lifetime access"]},
+  {n:"With feedback",p:149,top:1,f:["Everything in Self-paced","Feedback on 6 assignments","Private student community"]},
+  {n:"Mentoring",p:290,f:["Everything in With feedback","Two 1-on-1 video calls","Portfolio review at the end"]}
+];
+const pl=document.getElementById('pl'),once=document.getElementById('once'),mon=document.getElementById('monthly');
+function draw(m){
+  once.setAttribute('aria-pressed',!m);mon.setAttribute('aria-pressed',m);
+  pl.innerHTML=plans.map(x=>`<div class="plan${x.top?' top':''}">${x.top?'<span class="tag">Most popular</span>':''}<h3>${x.n}</h3><div class="pr">$${m?Math.ceil(x.p/3):x.p}<small>${m?' × 3 months':' one time'}</small></div><ul>${x.f.map(f=>`<li>${f}</li>`).join('')}</ul><a class="btn${x.top?' blue':''}" href="#top">Choose ${x.n}</a></div>`).join('');
+}
+once.addEventListener('click',()=>draw(false));mon.addEventListener('click',()=>draw(true));
+draw(false);
+const faq=[["Which phone do I need?","Any smartphone from the last five years, iPhone or Android. Every lesson shows both."],["How long do I have access?","For life, including future lessons we add."],["What if it is not for me?","Write to us within 14 days and we refund the full price."],["Do I need to buy editing apps?","No. Everything in the course uses free apps."]];
+document.getElementById('fq').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+}
+</script>
+</body>
+</html>

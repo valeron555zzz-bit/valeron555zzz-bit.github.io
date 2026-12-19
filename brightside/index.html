@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brightside dental clinic</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1a26);--alt:light-dark(#eef7fb,#10283a);--ink:light-dark(#0e2433,#e8f3fa);--soft:light-dark(#4b6475,#a9c2d2);--blue:#0b5f8a;--deep:#073b57;--aqua:#7fd3e6;--coral:#ff6f59;--card:light-dark(#ffffff,#132f44);--line:light-dark(#d6e7ef,#21445c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0 0 .45em;font-weight:800}
+h1{font-size:clamp(34px,5.5vw,54px)}h2{font-size:clamp(28px,3.8vw,42px)}h3{font-size:19px}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:22px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{font-weight:800;font-size:21px;text-decoration:none;color:var(--ink);margin-right:auto;display:flex;align-items:center;gap:8px}
+nav a{color:var(--ink);text-decoration:none}
+nav a:hover{color:var(--blue)}
+.btn{display:inline-block;background:var(--coral);color:#fff!important;border:0;border-radius:12px;padding:13px 24px;font:700 16px "Plus Jakarta Sans",sans-serif;text-decoration:none;cursor:pointer;min-height:44px}
+.btn:hover{filter:brightness(1.06)}
+.btn.light{background:#fff;color:var(--deep)!important}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.hero{background:var(--deep);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p{font-size:18px;color:#cfe8f3;max-width:32em}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
+.trust{display:flex;flex-wrap:wrap;gap:10px}
+.trust span{background:rgba(255,255,255,.1);border-radius:999px;padding:7px 14px;font-size:14px}
+.hero svg{width:100%;height:auto;display:block;border-radius:24px}
+@media(max-width:780px){.hero{grid-template-columns:1fr}}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:28px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.svc svg{width:44px;height:44px}
+.svc p{margin:0;color:var(--soft);flex:1}
+.svc b{color:var(--blue);font-size:18px}
+:root[data-theme=dark] .svc b{color:var(--aqua)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .svc b{color:var(--aqua)}}
+.how{background:var(--alt)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;margin-top:28px;counter-reset:s}
+.steps div{padding:20px 22px 20px 0;border-top:4px solid var(--blue);position:relative}
+.steps div::before{counter-increment:s;content:"Step " counter(s);display:block;font-weight:800;color:var(--coral);margin:12px 0 4px}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:28px}
+.doc{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.doc svg{width:64px;height:64px;flex:none}
+.doc small{display:block;color:var(--soft)}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{font-weight:700;cursor:pointer;font-size:17px;min-height:30px}
+.faq p{color:var(--soft);margin:.6em 0 0}
+.book{background:var(--blue);color:#fff;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px;align-items:start}
+.book p{color:#d6eef8}
+form{background:var(--card);color:var(--ink);border-radius:20px;padding:24px;display:grid;gap:14px}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+input,select{font:16px "Plus Jakarta Sans",sans-serif;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.msg{border-radius:10px;padding:12px;display:none}
+footer{background:var(--deep);color:#cfe8f3;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+.note{font-size:13px;opacity:.75}
+</style>
+</head>
+<body>
+<header><nav>
+  <a class="logo" href="#top"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M5 5c3-3 6-1 8 0 2-1 5-3 8 0 3 4 0 9-1 13-1 5-4 6-5 1-1-3-1-4-2-4s-1 1-2 4c-1 5-4 4-5-1C5 14 2 9 5 5Z" fill="#0b5f8a"/></svg>Brightside Dental</a>
+  <a href="#services">Services</a><a href="#team">Team</a><a href="#faq">FAQ</a>
+  <a class="btn" href="#book">Book a visit</a>
+</nav></header>
+
+<section class="band hero" id="top">
+  <div>
+    <h1>Gentle dental care for the whole family</h1>
+    <p>Check-ups, cleaning, whitening and implants in one calm, modern clinic. Clear prices before treatment and appointments that start on time.</p>
+    <div class="cta"><a class="btn" href="#book">Book a visit</a><a class="btn light" href="#services">Services and prices</a></div>
+    <div class="trust"><span>Open Saturdays</span><span>Same-week appointments</span><span>Kids welcome</span></div>
+  </div>
+  <svg viewBox="0 0 560 420" role="img" aria-label="Illustration of a bright dental treatment room with a chair, lamp and window">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe9f5"/><stop offset="1" stop-color="#eaf8fc"/></linearGradient>
+      <linearGradient id="chair" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a9bc9"/><stop offset="1" stop-color="#0b5f8a"/></linearGradient>
+      <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6c9" stop-opacity=".9"/><stop offset="1" stop-color="#fff6c9" stop-opacity="0"/></linearGradient>
+    </defs>
+    <rect width="560" height="420" fill="#f4fbfe"/>
+    <rect x="300" y="40" width="210" height="190" rx="14" fill="url(#sky)" stroke="#d6e7ef" stroke-width="10"/>
+    <path d="M300 180 Q360 140 420 170 T510 160 V230 H300Z" fill="#9fd6a8"/>
+    <path d="M300 200 Q380 175 450 198 T510 192 V230 H300Z" fill="#6fbf7f"/>
+    <circle cx="460" cy="90" r="22" fill="#fff3b8"/>
+    <rect x="405" y="40" width="6" height="190" fill="#d6e7ef"/>
+    <rect y="320" width="560" height="100" fill="#dff1f7"/>
+    <ellipse cx="250" cy="360" rx="190" ry="20" fill="#0b5f8a" opacity=".15"/>
+    <path d="M60 270 Q60 240 100 240 H300 Q330 240 340 260 L380 300 Q395 318 370 322 H110 Q60 322 60 290Z" fill="url(#chair)"/>
+    <path d="M70 250 Q60 180 90 150 Q110 135 120 160 L130 240Z" fill="url(#chair)"/>
+    <ellipse cx="102" cy="142" rx="30" ry="16" fill="#2a9bc9"/>
+    <path d="M100 252 H320" stroke="#7fd3e6" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+    <rect x="215" y="322" width="22" height="34" fill="#9bb7c6"/>
+    <rect x="175" y="352" width="102" height="12" rx="6" fill="#7d99a8"/>
+    <path d="M236 40 V96 Q236 110 250 110 H300" stroke="#9bb7c6" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M150 120 L190 210 H110Z" fill="url(#beam)"/>
+    <path d="M300 110 Q300 96 286 96 H175 Q150 96 150 118 Z" fill="#e8f3f8"/>
+    <ellipse cx="162" cy="116" rx="30" ry="14" fill="#ffffff" stroke="#9bb7c6" stroke-width="4"/>
+    <rect x="420" y="250" width="90" height="70" rx="10" fill="#ffffff" stroke="#d6e7ef" stroke-width="4"/>
+    <rect x="432" y="262" width="66" height="8" rx="4" fill="#7fd3e6"/>
+    <rect x="432" y="278" width="44" height="8" rx="4" fill="#d6e7ef"/>
+    <circle cx="465" cy="304" r="7" fill="#ff6f59"/>
+    <path d="M40 70 h40 v40 h-40z" fill="#ffffff" stroke="#d6e7ef" stroke-width="4"/>
+    <path d="M52 82 c4-4 8-2 8 0 c0-2 4-4 8 0 c3 4 0 9-2 14 c-1 4-4 4-5 0 c-1-3-1-3-1-3 s0 0-1 3 c-1 4-4 4-5 0 c-2-5-5-10-2-14z" fill="#0b5f8a"/>
+  </svg>
+</section>
+
+<section class="band" id="services"><div class="wrap">
+  <h2>Services and prices</h2>
+  <p style="color:var(--soft);max-width:40em">Prices are starting points. You get an exact plan and quote at your first visit, before any treatment.</p>
+  <div class="services" id="svc"></div>
+</div></section>
+
+<section class="band how"><div class="wrap">
+  <h2>Your first visit</h2>
+  <div class="steps">
+    <div><h3>Book online</h3>Pick a time that suits you. We confirm by phone the same day.</div>
+    <div><h3>Check-up and X-ray</h3>A full exam with a digital X-ray, about 40 minutes.</div>
+    <div><h3>Clear plan</h3>You get a written treatment plan with prices, no pressure to decide.</div>
+    <div><h3>Treatment</h3>We start when you are ready, at a pace that feels comfortable.</div>
+  </div>
+</div></section>
+
+<section class="band" id="team"><div class="wrap">
+  <h2>Meet the team</h2>
+  <div class="team" id="tm"></div>
+</div></section>
+
+<section class="band faq" id="faq" style="background:var(--alt)"><div class="wrap" style="max-width:820px">
+  <h2>Questions patients ask</h2>
+  <div id="fq"></div>
+</div></section>
+
+<section class="band book" id="book">
+  <div>
+    <h2>Book a visit</h2>
+    <p>Leave your details and preferred time. We call back within working hours to confirm.</p>
+    <p>14 Harbour Road, 2nd floor<br>Phone: (555) 018-4410<br>Mon–Fri 8:00–20:00 · Sat 9:00–15:00</p>
+  </div>
+  <form id="f" novalidate>
+    <label>Full name<input id="n" autocomplete="name"></label>
+    <label>Phone<input id="ph" type="tel" autocomplete="tel"></label>
+    <div class="row">
+      <label>Service<select id="s"></select></label>
+      <label>Preferred day<select id="d"><option>Weekday morning</option><option>Weekday evening</option><option>Saturday</option></select></label>
+    </div>
+    <button class="btn" type="submit">Request appointment</button>
+    <div class="msg" id="m" role="status"></div>
+  </form>
+</section>
+
+<footer class="band"><div class="wrap">
+  <span><b>Brightside Dental</b> · 14 Harbour Road</span>
+  <span>Privacy policy · Careers</span>
+  <span class="note">Concept website made for a portfolio. The clinic, team and contacts are fictional.</span>
+</div></footer>
+
+<script>
+{
+const ic={
+  check:'<circle cx="22" cy="22" r="20" fill="#e4f4fa"/><path d="M13 22l6 6 12-13" stroke="#0b5f8a" stroke-width="4" fill="none" stroke-linecap="round"/>',
+  spark:'<circle cx="22" cy="22" r="20" fill="#fff0ec"/><path d="M22 9l3 10 10 3-10 3-3 10-3-10-10-3 10-3z" fill="#ff6f59"/>',
+  tooth:'<circle cx="22" cy="22" r="20" fill="#e4f4fa"/><path d="M13 14c3-3 6-1 9 0 3-1 6-3 9 0 3 4 0 9-1 13-1 5-4 6-5 1-1-3-1-4-3-4s-2 1-3 4c-1 5-4 4-5-1-1-4-4-9-1-13z" fill="#0b5f8a"/>',
+  child:'<circle cx="22" cy="22" r="20" fill="#fff0ec"/><circle cx="22" cy="17" r="6" fill="#ff6f59"/><path d="M12 34c1-7 5-10 10-10s9 3 10 10z" fill="#ff6f59"/>',
+  screw:'<circle cx="22" cy="22" r="20" fill="#e4f4fa"/><path d="M16 11h12l-2 6h-8z" fill="#0b5f8a"/><path d="M18 19h8M18 24h8M19 29h6M21 34h2" stroke="#0b5f8a" stroke-width="3" stroke-linecap="round"/>',
+  align:'<circle cx="22" cy="22" r="20" fill="#fff0ec"/><path d="M10 20q12 -8 24 0M10 26q12 8 24 0" stroke="#ff6f59" stroke-width="4" fill="none" stroke-linecap="round"/>'
+};
+const svc=[
+  ["check","Check-up and cleaning","Exam, scale and polish, advice on home care.",60],
+  ["spark","Teeth whitening","In-clinic whitening, up to 8 shades brighter in one visit.",240],
+  ["tooth","Fillings","Tooth-coloured fillings that match your natural teeth.",80],
+  ["child","Children's dentistry","Friendly first visits and preventive care for kids.",40],
+  ["screw","Dental implants","Permanent replacement for missing teeth, with a 10-year warranty.",1200],
+  ["align","Clear aligners","Straighten teeth with nearly invisible aligners.",1900]
+];
+document.getElementById('svc').innerHTML=svc.map(([i,t,d,p])=>`<div class="svc"><svg viewBox="0 0 44 44" aria-hidden="true">${ic[i]}</svg><h3>${t}</h3><p>${d}</p><b>from $${p.toLocaleString('en-US')}</b></div>`).join('');
+document.getElementById('s').innerHTML=svc.map(s=>`<option>${s[1]}</option>`).join('');
+const team=[["Dr. Anna Novak","Lead dentist, implants","#0b5f8a"],["Dr. Mark Reed","Orthodontist","#ff6f59"],["Dr. Lena Kim","Children's dentist","#2a9bc9"],["Sara Lopez","Dental hygienist","#7fd3e6"]];
+document.getElementById('tm').innerHTML=team.map(([n,r,c])=>`<div class="doc"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="${c}" opacity=".18"/><circle cx="32" cy="26" r="11" fill="${c}"/><path d="M12 58c2-12 10-17 20-17s18 5 20 17z" fill="${c}"/></svg><div><b>${n}</b><small>${r}</small></div></div>`).join('');
+const faq=[
+  ["Does a check-up hurt?","No. A standard check-up and cleaning is painless. If you feel sensitive, tell us and we use a numbing gel."],
+  ["Do you treat patients who are afraid of dentists?","Yes. We explain every step before we do it, agree a stop signal with you and never rush."],
+  ["Can I pay in instalments?","For treatment over $500 you can split the cost into monthly payments with no interest."],
+  ["What if I have pain right now?","Call us. We keep emergency slots open every day for patients in pain."]
+];
+document.getElementById('fq').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+document.getElementById('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=document.getElementById('n').value.trim(),ph=document.getElementById('ph').value.trim(),m=document.getElementById('m');
+  m.style.display='block';
+  if(!n||ph.replace(/\D/g,'').length<6){m.style.background='#ffe3de';m.style.color='#8a1d0c';m.textContent='Please enter your name and a phone number.';return}
+  m.style.background='#e2f4fa';m.style.color='#073b57';
+  m.textContent=`Thank you, ${n}. This is a demo form: on a real site the clinic would receive your request for "${document.getElementById('s').value}" and call you back.`;
+});
+}
+</script>
+</body>
+</html>
