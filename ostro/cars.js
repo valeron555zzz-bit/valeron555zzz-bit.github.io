@@ -1,0 +1,25 @@
+// The whole fleet lives here. Prices are in euros per day.
+const CARS=[
+{id:'golf',name:'Volkswagen Golf',price:64,deposit:600,age:23,img:['golf'],pos:'50% 0%',w:3,h:2,tags:['under'],hp:'150 hp',seats:5,bags:'2 large bags',gear:'Automatic',line:'1.5 TSI, five doors',
+ text:'The one we hand to people who came for the coast and not for the car. It fits the spaces in Villefranche, sips fuel on the Moyenne Corniche and never makes you nervous on a ramp.'},
+{id:'mini-electric',name:'Mini Electric',price:72,deposit:600,age:23,img:['mini'],pos:'50% 50%',w:4,h:5,tags:['under','electric'],hp:'184 hp',seats:4,bags:'1 large bag',gear:'Automatic',line:'Cooper SE, about 200 km per charge',
+ text:'Small enough for the old town, quick enough to embarrass bigger things leaving a toll booth. One charge covers Nice to Monaco and back several times over. The cable is in the boot.'},
+{id:'tesla-model-3',name:'Tesla Model 3',price:98,deposit:900,age:25,img:['model3','model3-2'],w:3,h:2,tags:['under','electric'],hp:'Dual motor',seats:5,bags:'3 large bags',gear:'Automatic',line:'Long Range, all-wheel drive',
+ text:'Our quietest way over the Grande Corniche. You collect it above 90% charge and bring it back at whatever is left. We show you the controls before you go, because everything is on the screen.'},
+{id:'volvo-xc60',name:'Volvo XC60',price:128,deposit:800,age:25,img:['xc60','xc60-2'],w:3,h:2,tags:['under','family'],hp:'250 hp',seats:5,bags:'3 large bags',gear:'Automatic',line:'B5, all-wheel drive',
+ text:'Two adults, two child seats, a pushchair and a cool box, with the rear blind still able to close. High enough to see the water over the stone walls and narrow enough for the hill villages.'},
+{id:'volvo-v90',name:'Volvo V90 Cross Country',price:135,deposit:900,age:25,img:['v90'],w:3,h:2,tags:['under','family'],hp:'250 hp',seats:5,bags:'4 large bags',gear:'Automatic',line:'B5, all-wheel drive estate',
+ text:'The longest load bay we own. It swallows paddle boards, golf bags or a week of shopping in Ventimiglia, and it will still go under a 1.9 metre car park barrier.'},
+{id:'bmw-m4',name:'BMW M4 Convertible',price:290,deposit:3000,age:28,img:['m4'],w:3,h:2,tags:['open'],hp:'510 hp',seats:4,bags:'1 large bag',gear:'Automatic',line:'Competition xDrive',
+ text:'Roof down in 18 seconds, seat heaters and neck warmers on, and you can use it in February. Four seats, although the back two are happier on the way to dinner than on the way to Turin.'},
+{id:'range-rover',name:'Range Rover',price:310,deposit:3000,age:28,img:['range','range-2'],hero:'range-2',pos:'50% 60%',w:2,h:3,tags:['family'],hp:'400 hp',seats:5,bags:'4 large bags',gear:'Automatic',line:'P400 Autobiography',
+ text:'For the villa at the end of the unpaved track. It takes five adults with their luggage, lowers itself so you can climb in, and is very hard to see out of place outside any hotel on the Cap.'},
+{id:'audi-rs7',name:'Audi RS 7',price:340,deposit:4000,age:28,img:['rs7','rs7-2'],tall:'rs7-2',pos:'50% 45%',w:3,h:2,tags:['family'],hp:'600 hp',seats:5,bags:'3 large bags',gear:'Automatic',line:'Sportback quattro',
+ text:'Five seats and a proper boot attached to a twin-turbo V8. It is calm at 50 km/h through Beaulieu and entirely different on the empty bit above La Turbie. The brakes are as good as the engine.'},
+{id:'mercedes-s-class',name:'Mercedes S-Class',price:360,deposit:4000,age:28,img:['sclass'],pos:'50% 52%',w:4,h:5,tags:['family'],hp:'435 hp',seats:5,bags:'3 large bags',gear:'Automatic',line:'S 500 4MATIC long wheelbase',
+ text:'Best enjoyed from the back seat, so we also offer it with a driver. If you do drive, the rear wheels steer, which makes five metres of car turn like a Golf outside the station.'},
+{id:'mercedes-g63',name:'Mercedes-AMG G 63',price:590,deposit:7000,age:30,img:['g63'],pos:'50% 0%',w:3,h:2,tags:[],hp:'585 hp',seats:5,bags:'3 large bags',gear:'Automatic',line:'4.0 V8, side exhausts',
+ text:'Doors that shut like a safe and an exhaust that leaves in front of the back wheels. It is tall, so ask us which underground car parks to avoid. We keep a list.'},
+{id:'porsche-911-gt3',name:'Porsche 911 GT3',price:690,deposit:10000,age:30,img:['gt3'],w:3,h:2,tags:[],hp:'510 hp',seats:2,bags:'1 cabin bag',gear:'PDK',line:'4.0 naturally aspirated',
+ text:'Nine thousand revs, two seats and room for one soft bag in the nose. Leave Nice before seven, take the Grande Corniche to La Turbie, and be back for breakfast. That is the whole plan.'}
+];
