@@ -53,13 +53,33 @@ const row=(box,id,at)=>{
   return{lay,draw,m:()=>m};
 };
 
+/* ---------- sideways browsing ---------- */
+const arrows=n=>`<span class="arrows"><button type="button" data-go="-1" aria-label="Previous ${n}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><span class="at" role="status"></span><button type="button" data-go="1" aria-label="Next ${n}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></span>`;
+const chev=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d?'m9 4 8 8-8 8':'M15 4 7 12l8 8'}"/></svg>`;
+const slider=(box,tr,where)=>{
+  const n=tr.children.length,at=$('.at',box),b=$$('.arrows button',box);let i=0,q=0,hold=0;
+  const go=()=>{q=0;i=where(tr,hold?i:-1);at.textContent=`${i+1} of ${n}`;b[0].disabled=!i;b[1].disabled=i===n-1};
+  const ask=()=>{if(!q)q=requestAnimationFrame(go)};
+  let goal=0;const free=()=>{hold=0;if(Math.abs(tr.scrollLeft-goal)>12)ask()};
+  const step=d=>{i=clamp(i+d,0,n-1);clearTimeout(hold);hold=setTimeout(free,1e3);const c=tr.children[i];goal=clamp(c.offsetLeft+c.offsetWidth/2-tr.clientWidth/2,0,tr.scrollWidth-tr.clientWidth);tr.scrollTo({left:goal,behavior:calm?'auto':'smooth'});go()}; // the chosen one wins while the strip is still moving
+  tr.addEventListener('scroll',ask,{passive:true});['wheel','touchstart','pointerdown'].forEach(k=>tr.addEventListener(k,()=>{clearTimeout(hold);free()},{passive:true}));new ResizeObserver(ask).observe(tr);go();
+  b.forEach(x=>x.addEventListener('click',()=>step(+x.dataset.go)));
+  tr.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();step(d)}});
+  let x0=null,s0=0,far=0; // a mouse can take hold of the strip too
+  tr.addEventListener('dragstart',e=>e.preventDefault());
+  tr.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&!e.button){x0=e.clientX;s0=tr.scrollLeft;far=0}});
+  addEventListener('pointermove',e=>{if(x0===null)return;far=Math.max(far,Math.abs(e.clientX-x0));if(far>6){tr.classList.add('drag');tr.scrollLeft=s0-(e.clientX-x0)}});
+  addEventListener('pointerup',()=>{if(x0===null)return;x0=null;tr.classList.remove('drag')});
+  tr.addEventListener('click',e=>{if(far>6){e.preventDefault();e.stopPropagation();far=0}},true);
+};
+
 /* ---------- pages ---------- */
 const here=document.body.dataset.page;
 $('.mb')?.addEventListener('click',e=>{const o=$('.bar').classList.toggle('open');e.target.setAttribute('aria-expanded',o);e.target.textContent=o?'Close':'Menu'});
 const movers=[];
 
 if(here==='index'){
-  $('.track').innerHTML=['46','11','6l','66','53','169','6e','51'].map(i=>card(byId(i))).join('');
+  $('.street .hd').insertAdjacentHTML('beforeend',arrows('home'));$('.track').innerHTML=['46','11','6l','66','53','169','6e','51'].map(i=>card(byId(i))).join('');
   const box=$('.walk .pin'),W=row(box,'53',.66),walk=$('.walk'),img=$('.room img'),view=$('.view'),title=$('.title'),inside=$('.inside'),hill=$('.hill');
   const paint=()=>{
     if(calm){W.draw(.8,0);const r=W.draw(.8,0);r.room.style.transform=`translate(${r.x}px,${r.y}px) scale(${r.k})`;return}
@@ -75,13 +95,11 @@ if(here==='index'){
     const g=span(p,.82,.92);hill.style.opacity=g;hill.style.transform=`translateY(${(1-ease(g))*60}px)`;hill.style.visibility=g?'visible':'hidden';
   };
   movers.push(paint);addEventListener('resize',()=>{W.lay();paint()});
-  // street
-  const st=$('.street'),tr=$('.track');
-  const len=()=>{if(!calm)st.style.height=tr.scrollWidth-innerWidth*.86+innerHeight+'px'};len();addEventListener('resize',len);
-  if(!calm)movers.push(()=>{
-    const b=st.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight)return;
-    const p=clamp(-(b.top-66)/(b.height-innerHeight));tr.style.transform=`translate3d(${innerWidth*.12*(1-p)-p*(tr.scrollWidth-innerWidth)}px,0,0)`;
-    $$('.card',tr).forEach(c=>{const r=c.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-innerWidth/2)/innerWidth;c.style.setProperty('--o',(innerWidth<800?clamp(1.15-d*2.3):clamp(.95-d*2.1)).toFixed(3))});
+  // street: swipe, drag or use the arrows; the door you stop at opens
+  slider($('.street'),$('.track'),(tr,pick)=>{
+    const V=tr.clientWidth,end=tr.scrollWidth-V,p=end>0?clamp(tr.scrollLeft/end):0,c0=tr.firstElementChild,w=c0.offsetWidth,edge=c0.offsetLeft+w/2,one=V<861,focus=one?V/2:edge+p*(V-2*edge),far=[...tr.children].map(c=>Math.abs(c.offsetLeft-tr.scrollLeft+w/2-focus)/w),at=pick<0?far.indexOf(Math.min(...far)):pick;
+    [...tr.children].forEach((c,i)=>c.style.setProperty('--o',one?clamp(1.2-far[i]*1.7).toFixed(3):+(i===at)));
+    return at;
   });
   // last door
   const kb=$('.knock .pin'),K=row(kb,'169',.66),kn=$('.knock');
@@ -118,13 +136,14 @@ if(here==='home'){
   const show=()=>{
     const h=byId(location.hash.slice(1)),i=HOMES.indexOf(h);document.title=`No. ${h.no}, ${h.area} | Soleira`;scrollTo(0,0);cancelAnimationFrame(raf);
     root.style.setProperty('--c',h.c);
-    root.innerHTML=`<section class="enter"><div class="room"><img src="img/${h.rooms[0]}.webp" alt="${h.alts[0]}"></div><div class="row" aria-hidden="true"></div><div class="plate"><h1>No. ${h.no}, ${h.area}</h1><p>${h.line}</p><p class="pr">${eur(h.price)}</p></div></section>
+    root.innerHTML=`<section class="enter"><div class="room"><img src="img/${h.rooms[0]}.webp" alt="${h.alts[0]}"></div><div class="row" aria-hidden="true"></div><nav class="hop" aria-label="Other homes"><a href="#${HOMES[(i+7)%8].id}">${chev(0)}<span>No. ${HOMES[(i+7)%8].no}, ${HOMES[(i+7)%8].area}</span></a><a href="#${HOMES[(i+1)%8].id}"><span>No. ${HOMES[(i+1)%8].no}, ${HOMES[(i+1)%8].area}</span>${chev(1)}</a></nav><div class="plate"><h1>No. ${h.no}, ${h.area}</h1><p>${h.line}</p><p class="pr">${eur(h.price)}</p></div></section>
 <div class="pad"><div class="facts"><div><b>${h.m2} m²</b><span>${h.kind}</span></div><div><b>${h.beds||'Studio'}</b><span>${h.beds?(h.beds>1?'bedrooms':'bedroom'):'one open room'}</span></div><div><b>${eur(h.price/h.m2)}</b><span>per square metre</span></div><div><b style="font-size:clamp(20px,1.9vw,28px)">${h.floor}</b><span>access</span></div></div></div>
 <section class="about pad"><div><h2>${h.line}</h2><p class="t">${h.text}</p><p style="margin-top:30px"><a class="btn" href="visit.html#${h.id}">Book a visit</a></p></div><div class="say"><h3>What the photos don’t show</h3><ul>${h.truth.map(t=>`<li>${t}</li>`).join('')}</ul></div></section>
-<section class="rooms" style="height:${h.rooms.length*90+40}vh"><div class="pin">${h.rooms.map((r,j)=>`<figure style="--cx:${j%2?50:32}%;--cy:${j%2?30:50}%"><img src="img/${r}.webp" alt="${h.alts[j]}"${j?' loading="lazy"':''}><figcaption>${h.alts[j]}</figcaption></figure>`).join('')}</div></section>
+<section class="rooms"><div class="hd pad"><h2>Look around</h2>${arrows('photo')}</div><div class="shots" tabindex="0" aria-label="Photos of the home">${h.rooms.map((r,j)=>`<figure><span><img src="img/${r}.webp" alt="${h.alts[j]}"></span><figcaption>${h.alts[j]}</figcaption></figure>`).join('')}</div></section>
 <section class="cost pad"><div><h2>What No. ${h.no} costs in the end</h2><p class="lede">The price is ${eur(h.price)}. Portugal adds a transfer tax and a stamp duty, and somebody has to write the deeds.</p></div><div class="calc" id="hc"></div></section>
-<section class="next pad"><h2>Two more doors</h2><div class="grid" style="--n:2">${[1,2].map(k=>`<div class="cell">${card(HOMES[(i+k)%HOMES.length])}</div>`).join('')}</div></section>`;
+<section class="next pad"><h2>Two more doors</h2><div class="grid homes">${[1,2].map(k=>`<div class="cell">${card(HOMES[(i+k)%HOMES.length])}</div>`).join('')}</div></section>`;
     homeCalc($('#hc'),0,h.price);
+    slider($('.rooms'),$('.shots'),(tr,pick)=>{let at=0,best=1e9;[...tr.children].forEach((f,k)=>{const d=(f.offsetLeft+f.offsetWidth/2-tr.scrollLeft-tr.clientWidth/2)/tr.clientWidth;if(Math.abs(d)<best){best=Math.abs(d);at=k}f.style.setProperty('--d',clamp(d,-1,1).toFixed(4))});return pick<0?at:pick});
     const box=$('.enter'),plate=$('.plate',box);R=row(box,h.id,.6);
     const at=(o,g)=>{const r=R.draw(o,g);r.room.style.transform=`translate(${r.x}px,${r.y}px) scale(${r.k})`};
     if(calm){at(1,1);return}
@@ -136,8 +155,6 @@ if(here==='home'){
     tick();
   };
   addEventListener('hashchange',show);addEventListener('resize',()=>{R?.lay();R?.draw(1,1)});show();
-  movers.push(()=>{const s=$('.rooms');if(!s||calm)return;const b=s.getBoundingClientRect(),f=$$('figure',s),p=clamp(-(b.top-66)/(b.height-innerHeight))*(f.length-1+.3);
-    f.forEach((x,i)=>{const t=i?ease(span(p,i-1+.15,i)):1;x.style.setProperty('--t',t.toFixed(4));if(i)f[i-1].style.setProperty('--n',t.toFixed(4))})});
 }
 
 if(here==='visit'){
