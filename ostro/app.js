@@ -237,10 +237,10 @@ const root=document.documentElement;
 if(root.classList.contains('intro')){
   const start=()=>{
     if(root.classList.contains('go'))return;root.classList.add('go');
-    const all=[...rise($('.hero h1'),1550)||[],...drop($('.bar'),1900),...drop($('.book'),2050)];
-    const sub=$('.hero .slide p').animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:800,delay:1950,easing:'ease-out',fill:'both'});all.push(sub);
+    const all=[...rise($('.hero h1'),4300)||[],...drop($('.bar'),4600),...drop($('.book'),4750)];
+    const sub=$('.hero .slide p').animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:800,delay:4700,easing:'ease-out',fill:'both'});all.push(sub);
     const done=()=>{root.classList.remove('intro','go');sub.cancel()};
-    const t=setTimeout(done,3900);
+    const t=setTimeout(done,6600);
     const skip=()=>{all.forEach(a=>{try{a.finish()}catch{}});clearTimeout(t);root.classList.add('quick');setTimeout(()=>{done();root.classList.remove('quick')},380);['wheel','touchmove','keydown'].forEach(k=>removeEventListener(k,skip))};
     ['wheel','touchmove','keydown'].forEach(k=>addEventListener(k,skip,{passive:true,once:true}));
   };

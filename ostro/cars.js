@@ -12,6 +12,8 @@ const CARS=[
  text:'The longest load bay we own. It swallows paddle boards, golf bags or a week of shopping in Ventimiglia, and it will still go under a 1.9 metre car park barrier.'},
 {id:'bmw-m4',name:'BMW M4 Convertible',price:290,deposit:3000,age:28,img:['m4'],w:3,h:2,tags:['open'],hp:'510 hp',seats:4,bags:'1 large bag',gear:'Automatic',line:'Competition xDrive',
  text:'Roof down in 18 seconds, seat heaters and neck warmers on, and you can use it in February. Four seats, although the back two are happier on the way to dinner than on the way to Turin.'},
+{id:'porsche-718-cayman',name:'Porsche 718 Cayman',price:295,deposit:3500,age:28,img:['cayman'],tall:'cayman-tall',pos:'50% 74%',w:4,h:5,tags:[],hp:'300 hp',seats:2,bags:'2 cabin bags',gear:'PDK',line:'Two boots, one in the nose',
+ text:'The engine sits behind your shoulders and the nose goes where you look. It is narrow enough for the old road through Èze and quiet enough for the ride back to the airport. Pack soft bags, one for each boot.'},
 {id:'range-rover',name:'Range Rover',price:310,deposit:3000,age:28,img:['range','range-2'],hero:'range-2',pos:'50% 60%',w:2,h:3,tags:['family'],hp:'400 hp',seats:5,bags:'4 large bags',gear:'Automatic',line:'P400 Autobiography',
  text:'For the villa at the end of the unpaved track. It takes five adults with their luggage, lowers itself so you can climb in, and is very hard to see out of place outside any hotel on the Cap.'},
 {id:'audi-rs7',name:'Audi RS 7',price:340,deposit:4000,age:28,img:['rs7','rs7-2'],tall:'rs7-2',pos:'50% 45%',w:3,h:2,tags:['family'],hp:'600 hp',seats:5,bags:'3 large bags',gear:'Automatic',line:'Sportback quattro',
