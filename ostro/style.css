@@ -49,7 +49,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .pin{position:sticky;top:0;height:100vh;height:100svh;min-height:600px;overflow:hidden}
 .slide{position:absolute;inset:0;overflow:hidden;color:#fff;clip-path:inset(calc((1 - var(--t,0))*100%) 0 0 0)}
 .slide:first-child{--t:1}
-.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 60%);transform:translateY(calc((1 - var(--t,0))*14% - var(--u,0)*9%)) scale(calc(1.02 + var(--u,0)*.05))}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 60%);transform:translate(calc(var(--dx,0)*-1%),calc((1 - var(--t,0))*14% - var(--u,0)*9% - var(--dy,0)*.7%)) scale(calc(1.04 + var(--u,0)*.05))}
 .slide::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(6,28,36,.62),rgba(6,28,36,.12) 46%,transparent 60%)}
 .slide .txt{position:absolute;z-index:1;top:clamp(104px,15vh,150px);left:var(--gut);right:var(--gut)}
 .slide .txt p{margin-top:18px;font-size:clamp(17px,1.5vw,22px);max-width:32em}
@@ -152,7 +152,7 @@ footer>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;obj
 
 /* ---- inner pages ---- */
 .banner{position:relative;color:#fff;background:var(--ink);height:var(--bh,64vh);min-height:460px;overflow:hidden}
-.banner>img{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;object-position:var(--pos,50% 50%);transform:translateY(calc(var(--s,0)*6%))}
+.banner>img,.cstage img{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;object-position:var(--pos,50% 50%);transform:translate(calc(var(--dx,0)*-1%),calc(var(--s,0)*5% - var(--dy,0)*.6%)) scale(1.03)}
 .banner::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(6,28,36,.6),rgba(6,28,36,.06) 62%)}
 .banner .txt{position:absolute;z-index:1;top:clamp(110px,17vh,170px);left:var(--gut);right:var(--gut)}
 .banner .txt p{margin-top:18px;font-size:clamp(17px,1.5vw,21px);max-width:34em}
@@ -244,3 +244,53 @@ footer>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;obj
 .book{background:linear-gradient(160deg,rgba(9,38,48,.44),rgba(9,38,48,.56))}
 @media(max-aspect-ratio:1/1){.nice{--side:13%}}
 @media(max-width:760px){.fg .cols{grid-template-columns:.7fr 1.3fr}.fg li:last-child{white-space:nowrap}}
+
+/* ---- opening: tail lights in the dark, then dusk ---- */
+.stage{position:absolute;top:-1.2%;left:50%;width:max(100%,100svh*1.498);aspect-ratio:2400/1602;transform:translate(calc(-50% - var(--dx,0)*1%),calc(var(--u,0)*-9% - var(--dy,0)*.7%)) scale(calc(1.04 + var(--u,0)*.05));transform-origin:50% 0}
+@media(max-aspect-ratio:1/1){.stage{width:max(100%,100svh*.7422);aspect-ratio:1500/2021}}
+.slide .stage img{transform:none;object-position:50% 50%}
+.night{display:none}
+.night i{position:absolute;inset:0;background:center/100% 100% no-repeat}
+.intro .night{display:block}
+.intro .hero .slide:first-child::after{animation:in 1.4s 1.2s both paused}
+.dark{background:#04090c!important;opacity:.985}
+.sweep{background-image:url(img/rs7.webp)!important;-webkit-mask:linear-gradient(transparent 26%,#000 46%,#000 72%,transparent 88%),linear-gradient(102deg,transparent 40%,#000 50%,transparent 60%) 100% 0/320% 100% no-repeat;mask:linear-gradient(transparent 26%,#000 46%,#000 72%,transparent 88%),linear-gradient(102deg,transparent 40%,#000 50%,transparent 60%) 100% 0/320% 100% no-repeat;-webkit-mask-composite:source-in;mask-composite:intersect;opacity:0}
+.tail{background-image:url(img/lamps-tail.webp)!important;clip-path:inset(0 51% 0 49%);opacity:0}
+.front{background-image:url(img/lamps-front.webp)!important;opacity:0}
+@media(max-aspect-ratio:1/1){.sweep{background-image:url(img/rs7-2.webp)!important}.tail{background-image:url(img/lamps-tall.webp)!important;clip-path:none}.front{display:none}}
+.intro .hero h1,.intro .hero .slide:first-child p,.intro .bar,.intro .book{visibility:hidden}
+.go .hero h1,.go .hero .slide:first-child p,.go .bar,.go .book{visibility:visible!important}
+.go .hero .slide:first-child::after{animation-play-state:running!important}
+.go .tail{animation:strike .5s .25s both,bar .55s .3s cubic-bezier(.3,0,.1,1) both,out .9s 2.1s forwards}
+.go .front{animation:strike .45s .8s both,out .9s 2.1s forwards}
+.go .sweep{animation:show .1s .95s forwards,sweep 1.15s .95s cubic-bezier(.45,0,.5,1) both,out .3s 1.9s forwards}
+.go .dark{animation:dawn 1.5s 1.3s cubic-bezier(.5,0,.2,1) both}
+.quick .night{opacity:0;transition:opacity .35s}
+@keyframes in{from{opacity:0}}
+@keyframes show{to{opacity:.95}}
+@keyframes strike{0%{opacity:0}18%{opacity:.75}30%{opacity:.12}52%{opacity:.9}64%{opacity:.45}100%{opacity:1}}
+@keyframes bar{from{clip-path:inset(0 51% 0 49%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes sweep{from{-webkit-mask-position:0 0,100% 0;mask-position:0 0,100% 0}to{-webkit-mask-position:0 0,0 0;mask-position:0 0,0 0}}
+@keyframes out{to{opacity:0}}
+@keyframes dawn{from{opacity:.985}to{opacity:0}}
+.ln{display:block;overflow:hidden;padding-bottom:.16em;margin-bottom:-.16em}
+.ln>span{display:block;transform-origin:0 100%}
+
+/* ---- glass: bead and moving light ---- */
+.bead{-webkit-backdrop-filter:blur(7px) saturate(1.7)!important;backdrop-filter:blur(7px) saturate(1.7)!important;overflow:hidden;flex-wrap:nowrap!important;max-width:none!important;min-width:0}
+.bead>*{white-space:nowrap}
+.glass::after{background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.3),transparent 70%);opacity:1}
+@media(hover:hover) and (pointer:fine){.glass::after{background:radial-gradient(300px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,calc(.36*var(--glow,.3))),transparent 70%)}}
+
+/* ---- photo that grows into the next page ---- */
+.veil{position:fixed;inset:0;z-index:39;background:#fff}
+.fly{position:fixed;z-index:40;overflow:hidden;background:var(--ink)}
+.fly img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fly::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(6,28,36,.6),rgba(6,28,36,.06) 62%);animation:in .6s both}
+.cstage{position:absolute;inset:0;background:var(--pos,50% 50%)/cover}
+
+/* ---- odometer ---- */
+.tot{margin-top:0!important}.odo{display:inline-flex;line-height:1.15}
+.dg{display:inline-block;height:1.15em;overflow:hidden;width:.655em;text-align:center}
+.dg>span{display:block;transition:transform .9s cubic-bezier(.2,.9,.2,1)}
+.dg i{display:block;height:1.15em;font-style:normal}

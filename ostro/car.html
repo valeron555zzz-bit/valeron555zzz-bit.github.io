@@ -20,14 +20,14 @@
 <main>
 
 <div id="carpage">
-<section class="banner carhero" style="--pos:50% 88%"><img id="cimg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><div class="txt"><h1 id="cname"></h1><p id="cline"></p></div><div class="glass lens plate" id="cplate"></div></section>
+<section class="banner carhero" style="--pos:50% 88%"><div class="cstage" id="cstage"><img id="cimg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""></div><div class="txt"><h1 id="cname"></h1><p id="cline"></p></div><div class="glass lens plate" id="cplate"></div></section>
 <section class="detail two gut">
   <div><p class="lede" id="ctext"></p><ul class="facts" id="cfacts"></ul></div>
   <div class="rc calc" id="calc"><h3>Your dates, your price</h3>
     <label class="f"><span>Collect from</span><select data-place id="cplace"></select></label>
     <button class="f" type="button" data-cal aria-expanded="false"><span>Dates</span><b data-dates></b></button>
     <div style="margin-top:12px"><label class="ck"><input type="checkbox" id="driver">Second driver<em>€12 a day</em></label><label class="ck"><input type="checkbox" id="seat">Child seat<em>€8 a day</em></label></div>
-    <dl id="sum" aria-live="polite"></dl>
+    <dl id="sum"></dl><dl class="tot"><div class="sum"><dt>Total</dt><dd id="total" aria-live="polite"></dd></div></dl>
     <a class="btn" href="contact.html">Ask for this car</a>
   </div>
 </section>
