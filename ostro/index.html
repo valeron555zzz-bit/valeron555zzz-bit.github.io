@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ostro | Car hire in Nice</title>
+<meta name="claude:search" content="Car hire in Nice, from a Volkswagen Golf to a Porsche 911 GT3, delivered to the airport terminal. Multi-page car hire website with full-screen photography, scroll effects and glass panels.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Car hire in Nice, from a Volkswagen Golf to a Porsche 911 GT3, delivered to the airport terminal.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Ostro | Car hire in Nice"><meta property="og:description" content="Car hire in Nice, from a Volkswagen Golf to a Porsche 911 GT3, delivered to the airport terminal."><meta property="og:image" content="https://valeron555zzz-bit.github.io/ostro/img/cayman-s.webp">
+<link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>
+// The headlight opening plays once per visit, and never for people who ask for less motion.
+{let seen=0;try{seen=sessionStorage.getItem('ostro-in');sessionStorage.setItem('ostro-in',1)}catch{}
+if(!seen&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('intro')}
+</script>
+</head>
+<body>
+<header class="top"><div class="glass bar">
+  <a class="logo" href="index.html">Ostro</a>
+  <button class="menu" type="button" aria-expanded="false">Menu</button>
+  <nav aria-label="Main"><a href="fleet.html">Cars</a><a href="drives.html">Drives</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a></nav>
+</div></header>
+<main>
+
+<section class="hero"><div class="pin">
+  <div class="slide first"><div class="stage"><img id="dusk" src="img/cayman.webp" alt="Silver Porsche 718 Cayman seen from above in a dark room, headlights on" fetchpriority="high"><div class="night" aria-hidden="true"><i class="dark"></i><i class="nose"></i></div><div class="lamps" aria-hidden="true"><i class="strips"></i><i class="eye l"></i><i class="eye r"></i></div></div><div class="txt"><h1>The corniche deserves a better car</h1><p>Car hire in Nice, from a €64 Golf to a €690 GT3. We bring it to the terminal door.</p></div></div><div class="slide wide" style="--pos:50% 70%"><img src="img/xc60.webp" alt="Blue Volvo XC60 in a harvested field" loading=lazy><div class="txt"><h2 class=big style=font-size:clamp(42px,7.4vw,124px)>Volvo XC60</h2><p>€128 a day. Five seats, three large bags, four driven wheels.</p></div></div><div class="slide wide" style="--pos:50% 60%"><img src="img/gt3.webp" alt="Black Porsche 911 GT3, side view, on a white rooftop" loading=lazy><div class="txt"><h2 class=big style=font-size:clamp(42px,7.4vw,124px)>Porsche 911 GT3</h2><p>€690 a day. Two seats and nine thousand revs.</p></div></div><div class="slide wide" style="--pos:50% 60%"><img src="img/m4.webp" alt="Grey BMW M4 Convertible with the roof down in low sun" loading=lazy><div class="txt"><h2 class=big style=font-size:clamp(42px,7.4vw,124px)>BMW M4 Convertible</h2><p>€290 a day. The roof is down in 18 seconds.</p></div></div><div class="slide tall" style="--pos:50% 80%"><img src="img/mini.webp" alt="White Mini Electric on a cobbled street" loading=lazy><div class="txt"><h2 class=big style=font-size:clamp(42px,7.4vw,124px)>Mini Electric</h2><p>€72 a day. Fits the old town.</p></div></div><div class="slide tall" style="--pos:50% 80%"><img src="img/range.webp" alt="Black Range Rover on a dirt road between pines" loading=lazy><div class="txt"><h2 class=big style=font-size:clamp(42px,7.4vw,124px)>Range Rover</h2><p>€310 a day. For the villa at the end of the track.</p></div></div><div class="slide tall" style="--pos:40% 70%"><img src="img/sclass.webp" alt="Black Mercedes S-Class on a brick street" loading=lazy><div class="txt"><h2 class=big style=font-size:clamp(42px,7.4vw,124px)>Mercedes S-Class</h2><p>€360 a day. With a driver, if you like.</p></div></div>
+  <form class="glass lens book" action="fleet.html">
+    <label class="fld"><span>Collect from</span><select data-place id="place" aria-label="Collect from"></select></label>
+    <button class="fld" type="button" data-cal aria-expanded="false"><span>Dates</span><b data-dates></b></button>
+    <a class="btn" href="fleet.html">See the cars</a>
+  </form>
+</div></section>
+
+<section class="nice"><div class="pin">
+  <h2>Landing in Nice?</h2>
+  <div class="ph"><img src="img/nice.webp" alt="The Baie des Anges and the old town of Nice from Castle Hill" loading="lazy"></div>
+  <div class="glass lens keys"><ol>
+    <li><b>Landing</b><span>We watch your flight number, so a delay costs you nothing.</span></li>
+    <li><b>Arrivals</b><span>One of us stands at the exit with your name and the key.</span></li>
+    <li><b>10 min</b><span>A walk around the car, one signature, and it is yours.</span></li>
+  </ol></div>
+</div></section>
+
+<section class="list gut">
+  <div class="hd"><h2>Twelve cars, one price each</h2><p>Per day, in euros, with insurance, 250 km and airport delivery. Stay a week and the total drops by 10%.</p></div>
+  <div id="rows"></div>
+</section>
+
+<section class="strip"><div class="pin"><div class="track">
+  <div class="lead"><h2>Where to point it</h2><p>Three roads leave Nice for Monaco, stacked one above the other on the cliff. Take one out and another back.</p><a class="btn" href="drives.html">All four drives</a></div>
+  <a class="drive" href="drives.html#villefranche"><img src="img/villefranche.webp" alt="Villefranche-sur-Mer harbour in evening light" loading="lazy"><div class="glass lens"><div><h3>Basse Corniche</h3><p>Nice to Monaco along the water</p></div><span class=sign>M6098</span></div></a><a class="drive" href="drives.html#eze"><img src="img/eze.webp" alt="Rooftops of Èze high above the sea" loading="lazy"><div class="glass lens"><div><h3>Moyenne Corniche</h3><p>Up to Èze, 429 metres above the sea</p></div><span class=sign>M6007</span></div></a><a class="drive" href="drives.html#ezeabove"><img src="img/ezeabove.webp" alt="Èze village on its hill, seen from the road above" loading="lazy"><div class="glass lens"><div><h3>Grande Corniche</h3><p>The high road to La Turbie</p></div><span class=sign>M2564</span></div></a><a class="drive" href="drives.html#capferrat"><img src="img/capferrat.webp" alt="Cap Ferrat from the air" loading="lazy"><div class="glass lens"><div><h3>Around Cap Ferrat</h3><p>A short loop with a long swim</p></div></div></a>
+</div></div></section>
+
+<section class="cost two gut">
+  <div><h2>A real bill, before you ask</h2><p>This is what a family of four pays for a long weekend in the Volvo. The desk will not find anything to add when you arrive.</p><a class="link" href="terms.html">Read the terms, they are short</a></div>
+  <div class="rc"><h3>Volvo XC60, Thursday to Monday</h3><dl>
+    <div><dt>4 days at €128</dt><dd>€512</dd></div>
+    <div><dt>One child seat</dt><dd>€32</dd></div>
+    <div><dt>Delivery to Terminal 2</dt><dd>€0</dd></div>
+    <div><dt>1,000 km and full insurance</dt><dd>€0</dd></div>
+    <div class="sum"><dt>Total</dt><dd>€544</dd></div>
+  </dl><p>A deposit of €800 is blocked on a card and released the day the car comes back.</p></div>
+</section>
+</main>
+<footer>
+  <img src="img/villefranche.webp" alt="Villefranche-sur-Mer at sunset, sailing boats in the bay" loading="lazy">
+  <div class="glass lens fg">
+    <div class="cols">
+      <div class="big">Ostro</div>
+      <ul><li><a href="fleet.html">Cars</a></li><li><a href="drives.html">Drives</a></li><li><a href="terms.html">Terms</a></li><li><a href="contact.html">Contact</a></li></ul>
+      <ul><li>Quai Lunel, 06300 Nice</li><li>Every day, 7 am to 11 pm</li><li><a href="tel:+33465710814">+33 4 65 71 08 14</a></li></ul>
+    </div>
+    <p class="note">Concept website made for a portfolio. Ostro, its prices and contacts are fictional, and no car can be booked here. Photos: Unsplash.</p>
+  </div>
+</footer>
+<script src="cars.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
