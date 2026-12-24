@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Unlit, glass domes under a dark sky</title>
+<meta property="og:title" content="Unlit, glass domes under a dark sky"><meta property="og:description" content="A concept website for a glass dome stay in Teruel, Spain. Drag a slider to switch the city lights off and the Milky Way appears, then choose a night in August by its Moon."><meta property="og:image" content="https://valeron555zzz-bit.github.io/previews/unlit.jpg">
+<meta name="description" content="A concept website for a glass dome stay in Teruel, Spain. Drag a slider to switch the city lights off and the Milky Way appears, then choose a night in August by its Moon.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#05060d">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to content</a>
+<header class="bar"><a class="logo" href="index.html">Unlit</a><button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><a href="nights.html">Nights</a><a href="dome.html">The dome</a><a href="getting-here.html">Getting here</a><a class="btn" href="nights.html">Book a night</a></nav></header>
+<main id="main">
+
+<div class="hero" id="hero"><div class="stage">
+  <div class="scene">
+    <div class="air"><img class="glow" src="img/glow.webp" alt=""><img class="sky" src="img/sky.webp" srcset="img/sky-s.webp 1500w, img/sky.webp 2400w" sizes="max(100vw, 160vh)" alt=""><img class="stars" src="img/stars.webp" srcset="img/stars-s.webp 1500w, img/stars.webp 2400w" sizes="max(100vw, 160vh)" alt=""><img class="city" src="img/city0.webp" srcset="img/city0-s.webp 1500w, img/city0.webp 2400w" sizes="max(100vw, 160vh)" alt=""><img class="city" src="img/city1.webp" srcset="img/city1-s.webp 1500w, img/city1.webp 2400w" sizes="max(100vw, 160vh)" alt=""><img class="city" src="img/city2.webp" srcset="img/city2-s.webp 1500w, img/city2.webp 2400w" sizes="max(100vw, 160vh)" alt=""><img class="city" src="img/city3.webp" srcset="img/city3-s.webp 1500w, img/city3.webp 2400w" sizes="max(100vw, 160vh)" alt=""><img class="city" src="img/city4.webp" srcset="img/city4-s.webp 1500w, img/city4.webp 2400w" sizes="max(100vw, 160vh)" alt=""><img class="city" src="img/city5.webp" srcset="img/city5-s.webp 1500w, img/city5.webp 2400w" sizes="max(100vw, 160vh)" alt=""></div>
+    <div class="dome"><img style="top:0" src="img/dome.webp" srcset="img/dome-s.webp 1500w, img/dome.webp 2400w" sizes="max(100vw, 160vh)" alt=""></div>
+  </div>
+  <div class="shade"></div>
+  <div class="say"><h1>Turn the<br>city off</h1><p>A glass dome to sleep in, up in the dark hills of Teruel, Spain.</p></div>
+  <div class="dimmer"><label for="city"><span>City lights</span><span id="cityState" aria-hidden="true">On</span></label><input id="city" type="range" min="0" max="100" value="100" aria-valuetext="On"></div>
+  <div class="above"><h2>There were always about 2,000&nbsp;stars</h2><p>That is what one pair of eyes can pick out at once from a dark hill. Over a city, the glow hides most of them.</p></div>
+</div></div>
+
+<section class="bedside" aria-labelledby="hb">
+  <div class="head"><h2 id="hb">Pick your ceiling</h2><p>Each pane is a night in August 2027 with its real Moon. The less Moon, the more stars. Choose a pane, or drag the row below.</p></div>
+  <div class="room"><div class="in" id="room"><img class="frame" src="img/room.webp" srcset="img/room-s.webp 1500w, img/room.webp 2400w" sizes="max(100vw, 164vh)" alt="View from the bed through the triangular panes of the dome to a terrace, fir trees and fog" width="2400" height="1290"></div></div>
+  <div class="pick" aria-live="polite"><div><h3 id="pickDate"></h3><p id="pickText"></p></div><a class="btn" id="pickGo" href="nights.html">Book this night</a></div>
+  <div class="row" id="moons" role="group" aria-label="Nights in August 2027"></div>
+  <div class="go" data-for="moons"><button type="button" aria-label="Previous nights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button type="button" aria-label="More nights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button></div>
+</section>
+
+<section class="hours" id="hours">
+  <div class="pic"><img src="img/valley.webp" alt="" width="1800" height="1200" loading="lazy"><img src="img/bed.webp" alt="" width="1150" height="760" loading="lazy"><img src="img/scope.webp" alt="" width="1200" height="1800" loading="lazy"><img src="img/core.webp" alt="" width="2400" height="1330" loading="lazy"><img src="img/morning.webp" alt="" width="2400" height="1290" loading="lazy"></div>
+  <div><h2>One night, hour by hour</h2><div id="hourList">
+    <button type="button" aria-pressed="false"><b>7:00 PM</b><span>Collect the key while the valley is still green</span></button>
+    <button type="button" aria-pressed="false"><b>9:30 PM</b><span>Dinner in the dome, one lamp on</span></button>
+    <button type="button" aria-pressed="true"><b>11:00 PM</b><span>Lamp off, telescope out</span></button>
+    <button type="button" aria-pressed="false"><b>1:00 AM</b><span>The Milky Way, from under the blanket</span></button>
+    <button type="button" aria-pressed="false"><b>7:30 AM</b><span>Fog on the terrace and no alarm</span></button>
+  </div></div>
+</section>
+
+<section class="gal" aria-labelledby="hg">
+  <div class="head"><h2 id="hg">Inside the glass</h2><p>One bed, one lamp, a telescope by the door. Drag sideways to look around.</p></div>
+  <div class="row" id="gal" tabindex="0" role="region" aria-label="Photos of the stay">
+    <figure><img src="img/bed.webp" alt="Bed with brown and cream cushions seen through the triangular frame, terracotta curtains behind" width="1150" height="760" loading="lazy"><figcaption>The bed faces the glass</figcaption></figure>
+    <figure><img src="img/roof.webp" alt="The lit dome from outside, triangular panes up to the roof" width="880" height="1100" loading="lazy"><figcaption>Panes run right over the top</figcaption></figure>
+    <figure><img src="img/tripod.webp" alt="A tripod on pale rocks under the Milky Way" width="1800" height="1200" loading="lazy"><figcaption>Bring a tripod, the rocks are flat enough</figcaption></figure>
+    <figure><img src="img/cup.webp" alt="A hand holding a cup of coffee over a breakfast tray in bed" width="1100" height="1961" loading="lazy"><figcaption>Breakfast comes to the bed</figcaption></figure>
+    <figure><img src="img/morning.webp" alt="Morning fog behind the triangular panes" width="2400" height="1290" loading="lazy"><figcaption>The same window at 7:30 AM</figcaption></figure>
+  </div>
+  <div class="go" data-for="gal"><button type="button" aria-label="Previous photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button type="button" aria-label="More photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button></div>
+</section>
+
+<section class="ecl" aria-labelledby="he">
+  <img class="sun" src="img/eclipse.webp" alt="The Sun during a partial eclipse, a thin orange crescent" width="1100" height="1100" loading="lazy">
+  <div><h2 id="he">The Sun goes out too</h2><p>On the morning of Monday, August 2, 2027, the Moon covers 87% of the Sun above Albarracín. The deepest point is at 10:54 AM. That night there is no Moon at all.</p><p>Eclipse glasses for two are in the dome. Never look at the Sun without them.</p><a class="btn" href="nights.html#aug-1">Sleep here on August 1</a></div>
+</section>
+
+<section class="wide" aria-labelledby="hw"><img data-drift src="img/albarracin.webp" alt="The old town and castle walls of Albarracín lit up at dusk" loading="lazy" width="2200" height="1040">
+  <div><h2 id="hw">The last lights are Albarracín</h2><div><p>A walled town in the hills west of Teruel. Have dinner there, then drive up until the road goes dark.</p><a class="btn" href="getting-here.html">Plan the drive</a></div></div></section>
+
+<section class="warm" aria-labelledby="hq"><h2 id="hq">Before you book</h2><div>
+  <details open><summary>What if it is cloudy?</summary><p>Move your night for free until noon on the day you arrive. We send you the evening forecast that morning.</p></details>
+  <details><summary>Can people see in?</summary><p>There is one dome on the hill and no path in front of it. Curtains close around the bed.</p></details>
+  <details><summary>Is it cold at night?</summary><p>August nights up here can be cool even after a hot day. The dome is heated and there are wool blankets for the terrace.</p></details>
+  <details><summary>Where is the bathroom?</summary><p>In a stone cabin a few steps away, with a hot shower. The path has low red lights, which are easier on eyes used to the dark.</p></details>
+  <details><summary>Can we bring children?</summary><p>The dome sleeps two, so it suits couples and friends best.</p></details>
+</div></section>
+
+<section class="last" aria-labelledby="hl"><img src="img/closing.webp" alt="The lit dome under the Milky Way, trees on the horizon" width="2400" height="1500" loading="lazy"><div><h2 id="hl" class="h1">Leave it<br>off</h2><a class="btn" href="nights.html">Choose a night</a></div></section>
+</main>
+<footer><p>Unlit is a portfolio concept: the company, the dome, the prices and the services are invented. Albarracín, the Moon and the eclipse are real. Night scenes are assembled from several photographs. Photos on Unsplash by Tommaso Ubezio, Tyler Rutherford, Lena Kristin Müller, Anna Ana, Renden Yoder, Akbar Nemati, Ken Cheung, Oskar Kadaksoo, Angel Santos, Sergio Giménez Antón, Mitchell Bowser, Cory Bjork and Margaret Jaszowska. Moon: NASA.</p>
+<nav aria-label="Footer"><a href="nights.html">Nights</a><a href="dome.html">The dome</a><a href="getting-here.html">Getting here</a></nav></footer>
+<script src="nights.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
